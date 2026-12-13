@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import "./CurrentNumber.css";
 
 const CurrentNumber = ({ number, fadeOut }) => {
   const [animate, setAnimate] = useState(false);

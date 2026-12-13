@@ -18,75 +18,6 @@
   container-type: inline-size;
 }
 
-.current-number {
-  display: grid;
-  place-items: center;
-  height: 45vmin;
-}
-
-.current-number p {
-  margin: 0;
-  font-size: min(44vmin, 58cqw);
-  line-height: 1;
-  font-weight: bold;
-  color: white;
-  text-shadow: 4px 4px 20px #f3b2c5ee;
-}
-
-.current-number .bingo-text {
-  font-size: min(14vmin, 15cqw);
-  white-space: nowrap;
-  text-shadow: 4px 4px 10px #eaf51c;
-}
-
-@keyframes fadeOut {
-  to { opacity: 0; }
-}
-
-.fade-out {
-  animation: fadeOut 1s ease-out forwards;
-}
-
-button {
-  display: block;
-  width: clamp(124px, 36vmin, 500px);
-  height: clamp(62px, 18vmin, 250px);
-  padding: 0;
-  font: bold clamp(32px, 9vmin, 120px) 'Poppins', sans-serif;
-  border-radius: 4vmin;
-  border: 1.3vmin solid white;
-  background: #f75159;
-  color: white;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  transition: transform 0.1s, background-color 0.1s;
-}
-
-.reset-button button {
-  width: clamp(90px, 19vmin, 300px);
-  height: clamp(44px, 8vmin, 130px);
-  font-size: clamp(18px, 4vmin, 60px);
-  border: 0.6vmin solid #fff157;
-  background: #e0bef2;
-  border-radius: 10px;
-  color: #595359;
-}
-
-button:enabled:hover {
-  border-color: #f5fc31;
-  background: #c48bf2;
-  cursor: pointer;
-  transform: scale(1.05);
-}
-
-.reset-button button:enabled:hover {
-  border-color: #f3c52c;
-  background: #f4f742;
-}
-
-button:enabled:active {
-  transform: translateY(4px) scale(0.95);
-}
-
 @media (max-aspect-ratio: 2/3) {
   .App {
     flex-direction: column;
@@ -98,24 +29,3 @@ button:enabled:active {
     width: 100%;
   }
 }
-
-@keyframes scaleUpAndRotate {
-  0% {
-    transform: scale(0) rotate(0deg); /* 初期状態：拡大なし、回転なし */
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.2) rotate(1440deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(1440deg);
-  }
-}
-
-/* アニメーション適用クラス */
-.animate-number {
-  display: inline-block;
-  animation: scaleUpAndRotate  1.5s ease-out;
-}
-
