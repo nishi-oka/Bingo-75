@@ -1,183 +1,104 @@
-/* 全体のレイアウト */
 .App {
   display: flex;
   align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 3vmin;
+  gap: 3vmin;
+  overflow: clip;
 }
 
-@media screen and (max-width: 800px) {
-  .App {
-    display: contents;
-  }
-  .App .number-container{
-    justify-content: center;
-  }
-}
-
-/* 中央に表示する現在の数字とボタン */
 .content {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  justify-content: center;
   flex-direction: column;
   align-items: center;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-}
-@media screen and (max-width: 800px) {
-  .content {
-    margin-top: 20px;
-  }
+  gap: 3vmin;
+  container-type: inline-size;
 }
 
-/* 現在の数字を表示する部分 */
+.current-number {
+  display: grid;
+  place-items: center;
+  height: 45vmin;
+}
+
 .current-number p {
-  font-size: 800px;
+  margin: 0;
+  font-size: min(44vmin, 58cqw);
+  line-height: 1;
   font-weight: bold;
-  margin: 30px 0 60px 0;
-  text-align: center;
-  color: #fff;
+  color: white;
   text-shadow: 4px 4px 20px #f3b2c5ee;
 }
-@media screen and (max-width: 800px) {
-  .current-number p {
-    align-self: flex-start;
-    font-size: 180px;
-    font-weight: bold;
-    margin: 10px 0 25px 0;
-    text-align: center;
-    color: #fff;
-    text-shadow: 4px 4px 20px #f3b2c5ee;
-  }
-}
 
-.current-number p.bingo-text {
-  font-size: 160px !important;
-  color: #fcfcfc !important;
-  margin: 30px;
-  line-height: 625px;
-  text-align: center;
+.current-number .bingo-text {
+  font-size: min(14vmin, 15cqw);
+  white-space: nowrap;
   text-shadow: 4px 4px 10px #eaf51c;
-  border-radius: 200px;
-  padding: 20px;
-  position: static;
-}
-@media screen and (max-width: 800px) {
-  .current-number p.bingo-text {
-    align-self: flex-start;
-    font-size: 100px !important;
-    color: #fcfcfc !important;
-    margin: 0 0 60px 0;
-    line-height: 100px;
-    text-align: center;
-    text-shadow: 4px 4px 10px #eaf51c;
-    border-radius: 200px;
-    padding: 20px;
-  }
 }
 
 @keyframes fadeOut {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
+  to { opacity: 0; }
 }
+
 .fade-out {
   animation: fadeOut 1s ease-out forwards;
 }
 
-/* スタートボタンのスタイル */
-.start-button {
-  margin: 20px;
-  padding: 0;
-}
 button {
-  width: 500px;
-  height: 300px;
-  font-size: 120px;
-  align-items: center;
-  text-align: center;
-  font-weight: bold;
-  font-family: 'Poppins', sans-serif;
-  border-radius: 50px;
-  border: 20px solid #ffffff;
-  background-color: #f75159;
-  color: #ffffff;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 初期状態での影 */
-  transition: box-shadow 0.2s ease, transform 0.095s ease;
-}
-@media screen and (max-width: 800px) {
-  button {
-    width: 100px;
-    height: 70px;
-    font-size: 20px;
-    border-radius: 30px;
-    border: 8px solid #ffffff;
-    align-items: center;
-  }
-}
-
-/* スタートボタンのホバー効果 */
-button:hover {
-  border: 10px solid #f5fc31;
-  background-color: #c48bf2;
-  color: #ffffff;
-  cursor: pointer;
-  transition: background-color 0.1s ease; /* 色の変化にスムーズなアニメーション */
-  transform: scale(1.1);
-}
-
-@media screen and (max-width: 800px) {
-  button:hover {
-    border: 8px solid #f5fc31;
-  }
-}
-button:active {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-  transform: translateY(4px) scale(0.95);
+  display: block;
+  width: clamp(124px, 36vmin, 500px);
+  height: clamp(62px, 18vmin, 250px);
+  padding: 0;
+  font: bold clamp(32px, 9vmin, 120px) 'Poppins', sans-serif;
+  border-radius: 4vmin;
+  border: 1.3vmin solid white;
+  background: #f75159;
+  color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.1s, background-color 0.1s;
 }
 
 .reset-button button {
-  width: 300px;
-  height: 150px;
-  font-size: 60px;
-  border: 10px solid #fff157;
-  background-color: #e0bef2;
+  width: clamp(90px, 19vmin, 300px);
+  height: clamp(44px, 8vmin, 130px);
+  font-size: clamp(18px, 4vmin, 60px);
+  border: 0.6vmin solid #fff157;
+  background: #e0bef2;
   border-radius: 10px;
-  margin-top: 100px;
-  color: #838583;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 初期状態での影 */
-  transition: box-shadow 0.2s ease, transform 0.1s ease;
-  align-items: center;
-}
-@media screen and (max-width: 800px) {
-  .reset-button button {
-    width: 80px;
-    height: 40px;
-    font-size: 15px;
-    border: 5px solid #fff157;
-    border-radius: 10px;
-    margin: 10px 0 20px 0;
-    color: #838583;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 初期状態での影 */
-    transition: box-shadow 0.2s ease, transform 0.1s ease;
-  }
+  color: #595359;
 }
 
-/* リセットボタンのホバー効果 */
-.reset-button :hover {
-  border: 5px solid #f3c52c;
-  background-color: #f4f742;
-  color: #838583;
+button:enabled:hover {
+  border-color: #f5fc31;
+  background: #c48bf2;
   cursor: pointer;
-  transition: background-color 0.1s ease; /* 色の変化にスムーズなアニメーション */
-  transform: scale(1.1);
+  transform: scale(1.05);
 }
-.reset-button :active {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+
+.reset-button button:enabled:hover {
+  border-color: #f3c52c;
+  background: #f4f742;
+}
+
+button:enabled:active {
   transform: translateY(4px) scale(0.95);
 }
 
-/* 数字が拡大して現れるアニメーション */
+@media (orientation: portrait) {
+  .App {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .content {
+    flex: none;
+    width: 100%;
+  }
+}
+
 @keyframes scaleUpAndRotate {
   0% {
     transform: scale(0) rotate(0deg); /* 初期状態：拡大なし、回転なし */

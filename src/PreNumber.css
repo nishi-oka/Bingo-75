@@ -1,108 +1,66 @@
-/* 今まで出た数字を表示する部分 */
-.number-container {
-	display: flex;
-  flex-direction: column;
-  position: absolute;
-  align-items: flex-end; /* 格納した数字を右から並べる */
-	margin: 50px 10px 0 0 ;
-  padding: 20px;
-	width: 30%; /* 画面の右3分の1 */
-  height: calc(100vh - 110px);
-	right: 0;
-  top: 0;
-  background-color: #f8f8f8;;
-  border-radius: 10px;
-	overflow-x: none;
-	overflow-y: hidden;
+.fadeInPreNumber {
+  width: 40vw;
 }
 
-@media screen and (max-width: 800px) {
-  .number-container {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    overflow-y: auto; /* スクロール可能に */
-    padding: 0  10px 10px 10px; /* スペース調整 */
-    margin: 20px 10px 10px 10px;
-    width: 350px; /* 全幅を使用 */
-    position: static;
-    height: auto;
-  }
+.number-container {
+  --size: min(4.8vw, 7vh);
+  --gap: 0.5vmin;
+  background: #f8f8f8;
+  border-radius: 10px;
+  padding: 1.5vmin;
 }
 
 .number-container h3 {
   text-align: center;
-  width: 100%;
-	font-size: 40px;
-	color: #486a8ebd;
-	margin-bottom: 20px;
-	text-shadow: 5px 5px 5px #ffffff;
-	font-family: 'Baloo', cursive in !important;
-	font-weight: bold;
-}
-@media screen and (max-width: 800px) {
-  .number-container h3 {
-    font-size: 20px;
-    justify-content: flex-start;
-    margin: 3px 0 5px 0;
-  }
+  font-size: 3.5vmin;
+  color: #486a8e;
+  margin: 0 0 1vmin;
 }
 
-.number-column-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start; /* 左寄せ */
-  margin-bottom: 20px; /* 各列間のスペース */
-}
-/* 数字の列全体 */
-.columns-wrapper {
-  display: flex;
-  flex-direction: row-reverse; /* 右端から左へ列を追加 */
-  gap: 20px; /* 列間のスペース */
-}
-
-/* 個々の縦列 */
+.columns-wrapper,
 .number-column {
   display: flex;
+  gap: var(--gap);
+}
+
+.columns-wrapper {
+  flex-direction: row-reverse;
+  min-height: calc(11 * var(--size) + 10 * var(--gap));
+}
+
+.number-column {
   flex-direction: column;
 }
 
-@media screen and (max-width: 800px) {
-  .columns-wrapper {
-    display: flex;
-    align-self: center;
-    flex-direction: column;
-    gap: 5px; /* 列間のスペース */
-    margin: 0 0 20px 0;
-  }
-  .number-column {
-    flex-direction: row;
-  }
+.number-item {
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  color: white;
+  font-size: calc(var(--size) * 0.62);
+  border-radius: 40%;
+  font-weight: bold;
 }
 
-.number-item {
-  width: 150px;
-  height: 150px;
-	color: #fff;
-  text-align: center;
-  font-size: 100px;
-  border-radius: 40%;
-  margin-bottom: 10px;
-  margin-right: 10px;
-	font-weight: bold;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-@media screen and (max-width: 800px) {
-  .number-item {
-    width: 25px;
-    height: 25px;
-    font-size: 18px;
-    border-radius: 50%;
-    margin-bottom: 5px;
-    margin-right: 5px;
+@media (orientation: portrait) {
+  .fadeInPreNumber {
+    width: 100%;
+  }
+
+  .number-container {
+    --size: min(7.8vw, 4.5vh);
+  }
+
+  .columns-wrapper {
+    flex-direction: column;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .number-column {
+    width: calc(11 * var(--size) + 10 * var(--gap));
+    flex-direction: row;
   }
 }
 
