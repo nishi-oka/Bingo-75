@@ -1,0 +1,39 @@
+.bingo-button {
+  display: block;
+  width: clamp(124px, 36vmin, 500px);
+  height: clamp(62px, 18vmin, 250px);
+  padding: 0;
+  font: bold clamp(32px, 9vmin, 120px) 'Poppins', sans-serif;
+  border-radius: 4vmin;
+  border: 1.3vmin solid white;
+  background: #f75159;
+  color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.1s, background-color 0.1s;
+}
+
+.reset-button button {
+  width: clamp(90px, 19vmin, 300px);
+  height: clamp(44px, 8vmin, 130px);
+  font-size: clamp(18px, 4vmin, 60px);
+  border: 0.6vmin solid #fff157;
+  background: #e0bef2;
+  border-radius: 10px;
+  color: #595359;
+}
+
+.bingo-button:enabled:hover {
+  border-color: #f5fc31;
+  background: #c48bf2;
+  cursor: pointer;
+  transform: scale(1.05);
+}
+
+.reset-button button:enabled:hover {
+  border-color: #f3c52c;
+  background: #f4f742;
+}
+
+.bingo-button:enabled:active {
+  transform: translateY(4px) scale(0.95);
+}
