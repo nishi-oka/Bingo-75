@@ -10,9 +10,18 @@ export default function useBingo() {
   const isLastDraw = drawn.length === numbers.length;
 
   const generateRandomNumber = () => {
-    if (isDisabled || isLastDraw) return;
+    if (isDisabled || isFinished) return;
     setIsDisabled(true);
     setFadeOut(true);
+
+    if (isLastDraw) {
+      setTimeout(() => {
+        setIsFinished(true);
+        setFadeOut(false);
+        setIsDisabled(false);
+      }, 900);
+      return;
+    }
 
     setTimeout(() => {
       const remaining = numbers.filter((number) => !drawn.includes(number));
@@ -21,7 +30,9 @@ export default function useBingo() {
       setFadeOut(false);
     }, 900);
 
-    setTimeout(() => setIsDisabled(false), 2000);
+    if (drawn.length < numbers.length - 1) {
+      setTimeout(() => setIsDisabled(false), 2000);
+    }
   };
 
   const resetState = () => {
@@ -35,8 +46,8 @@ export default function useBingo() {
   return {
     randomNumber: drawn[drawn.length - 1] ?? null,
     pastNumbers: isFinished ? drawn : drawn.slice(0, -1),
-    isDisabled: isDisabled || (isLastDraw && !isFinished),
-    onRevealEnd: isLastDraw ? () => setIsFinished(true) : undefined,
+    isDisabled,
+    onRevealEnd: isLastDraw && !fadeOut ? () => setIsDisabled(false) : undefined,
     fadeOut,
     isStarted: fadeOut || drawn.length > 0,
     isFinished,

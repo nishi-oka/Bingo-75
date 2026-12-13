@@ -21,14 +21,21 @@ export default function App() {
   return (
     <div className="App">
       <div className="content">
-        {!isFinished && (
+        {isFinished ? (
+          <div className="current-number" role="status">
+            <p className="bingo-text">Finish⛄</p>
+          </div>
+        ) : (
           <>
             <CurrentNumber
               number={randomNumber}
               fadeOut={fadeOut}
               onRevealEnd={onRevealEnd}
             />
-            <StartButton onClick={generateRandomNumber} isDisabled={isDisabled} />
+            <StartButton
+              onClick={generateRandomNumber}
+              isDisabled={isDisabled}
+            />
           </>
         )}
         <ResetButton onClick={resetState} isDisabled={isDisabled} />

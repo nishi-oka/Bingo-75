@@ -44,18 +44,26 @@ test("draws distinct numbers, shows the previous draw and resets", () => {
     act(() => {
       last.dispatchEvent(new Event("animationend", { bubbles: true }));
     });
+    act(() => jest.advanceTimersByTime(5000));
+    expect(current()).toBe(draws[74]);
+    expect(container.querySelectorAll(".number-item")).toHaveLength(74);
+    expect(push.disabled).toBe(false);
+
+    act(() => push.click());
+    expect(push.disabled).toBe(true);
+    act(() => jest.advanceTimersByTime(900));
 
     const history = Array.from(
       container.querySelectorAll(".number-item"),
-      (item) => item.textContent
+      (item) => item.textContent,
     );
     expect(history).toHaveLength(75);
     expect(new Set(history).size).toBe(75);
     expect(history).toEqual(draws);
     expect(history.map(Number).sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 75 }, (_, i) => i + 1)
+      Array.from({ length: 75 }, (_, i) => i + 1),
     );
-    expect(container.querySelector(".current-number")).toBeNull();
+    expect(current()).toBe("Finish");
     expect(container.querySelectorAll("button")).toHaveLength(1);
     expect(container.querySelector("button")).toBe(reset);
 
@@ -63,7 +71,9 @@ test("draws distinct numbers, shows the previous draw and resets", () => {
     expect(current()).toBe("Let's Bingo!");
     expect(container.querySelector(".number-container")).toBeNull();
     act(() => jest.advanceTimersByTime(1000));
-    expect(container.querySelector(".start-button button").disabled).toBe(false);
+    expect(container.querySelector(".start-button button").disabled).toBe(
+      false,
+    );
   } finally {
     act(() => root.unmount());
     delete global.IS_REACT_ACT_ENVIRONMENT;
