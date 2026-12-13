@@ -43,7 +43,7 @@
   font-weight: bold;
 }
 
-@media (orientation: portrait) {
+@media (max-aspect-ratio: 2/3) {
   .fadeInPreNumber {
     width: 100%;
   }

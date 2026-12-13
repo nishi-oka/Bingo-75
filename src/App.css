@@ -87,7 +87,7 @@ button:enabled:active {
   transform: translateY(4px) scale(0.95);
 }
 
-@media (orientation: portrait) {
+@media (max-aspect-ratio: 2/3) {
   .App {
     flex-direction: column;
     justify-content: center;
