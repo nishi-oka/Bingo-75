@@ -12,6 +12,8 @@ export default function App() {
     isDisabled,
     fadeOut,
     isStarted,
+    isFinished,
+    onRevealEnd,
     generateRandomNumber,
     resetState,
   } = useBingo();
@@ -19,8 +21,23 @@ export default function App() {
   return (
     <div className="App">
       <div className="content">
-        <CurrentNumber number={randomNumber} fadeOut={fadeOut} />
-        <StartButton onClick={generateRandomNumber} isDisabled={isDisabled} />
+        {isFinished ? (
+          <div className="current-number" role="status">
+            <p className="bingo-text">Finish⛄</p>
+          </div>
+        ) : (
+          <>
+            <CurrentNumber
+              number={randomNumber}
+              fadeOut={fadeOut}
+              onRevealEnd={onRevealEnd}
+            />
+            <StartButton
+              onClick={generateRandomNumber}
+              isDisabled={isDisabled}
+            />
+          </>
+        )}
         <ResetButton onClick={resetState} isDisabled={isDisabled} />
       </div>
       {isStarted && (

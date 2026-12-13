@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./CurrentNumber.css";
 
-const CurrentNumber = ({ number, fadeOut }) => {
+const CurrentNumber = ({ number, fadeOut, onRevealEnd }) => {
   const [animate, setAnimate] = useState(false);
   const [displayNumber, setDisplayNumber] = useState(null);
 
@@ -24,6 +24,7 @@ const CurrentNumber = ({ number, fadeOut }) => {
   return (
     <div className="current-number">
       <p
+        onAnimationEnd={animate && displayNumber === number ? onRevealEnd : undefined}
         className={`${fadeOut ? "fade-out" : ""} ${
           animate ? "animate-number" : ""
         } ${displayNumber === null ? "bingo-text" : ""}`}
