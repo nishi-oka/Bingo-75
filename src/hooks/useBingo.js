@@ -1,66 +1,45 @@
 import { useState } from "react";
 
+const numbers = Array.from({ length: 75 }, (_, i) => i + 1);
+
 export default function useBingo() {
-  const [randomNumber, setRandomNumber] = useState(null);
-  const [pastNumbers, setPastNumbers] = useState([]);
+  const [drawn, setDrawn] = useState([]);
   const [isDisabled, setIsDisabled] = useState(false);
   const [fadeOut, setFadeOut] = useState(false);
-  const [isStarted, setIsStarted] = useState(false);
+  const [isFinished, setIsFinished] = useState(false);
+  const isLastDraw = drawn.length === numbers.length;
 
   const generateRandomNumber = () => {
-    if (isDisabled) return;
-    if (!isStarted) setIsStarted(true);
-
+    if (isDisabled || isLastDraw) return;
     setIsDisabled(true);
     setFadeOut(true);
 
     setTimeout(() => {
-      setPastNumbers((prevNumbers) => {
-        const updatedNumbers =
-          randomNumber !== null ? [...prevNumbers, randomNumber] : prevNumbers;
-
-        if (updatedNumbers.length >= 75) {
-          setRandomNumber(null);
-          return updatedNumbers;
-        }
-
-        let number;
-        do {
-          number = Math.floor(Math.random() * 75) + 1;
-        } while (updatedNumbers.includes(number));
-
-        setRandomNumber(number);
-        return updatedNumbers;
-      });
-
+      const remaining = numbers.filter((number) => !drawn.includes(number));
+      const next = remaining[Math.floor(Math.random() * remaining.length)];
+      setDrawn([...drawn, next]);
       setFadeOut(false);
     }, 900);
 
-    setTimeout(() => {
-      setIsDisabled(false);
-    }, 2000);
+    setTimeout(() => setIsDisabled(false), 2000);
   };
 
   const resetState = () => {
     if (isDisabled) return;
-
-    setRandomNumber(null);
-    setPastNumbers([]);
-    setFadeOut(false);
-    setIsStarted(false);
+    setDrawn([]);
+    setIsFinished(false);
     setIsDisabled(true);
-
-    setTimeout(() => {
-      setIsDisabled(false);
-    }, 1000);
+    setTimeout(() => setIsDisabled(false), 1000);
   };
 
   return {
-    randomNumber,
-    pastNumbers,
-    isDisabled,
+    randomNumber: drawn[drawn.length - 1] ?? null,
+    pastNumbers: isFinished ? drawn : drawn.slice(0, -1),
+    isDisabled: isDisabled || (isLastDraw && !isFinished),
+    onRevealEnd: isLastDraw ? () => setIsFinished(true) : undefined,
     fadeOut,
-    isStarted,
+    isStarted: fadeOut || drawn.length > 0,
+    isFinished,
     generateRandomNumber,
     resetState,
   };

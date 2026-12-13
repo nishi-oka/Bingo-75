@@ -1,8 +1,8 @@
 .App {
   display: flex;
   align-items: center;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
   padding: 3vmin;
   gap: 3vmin;
   overflow: clip;
@@ -27,5 +27,13 @@
   .content {
     flex: none;
     width: 100%;
+  }
+
+  .App:has(.fadeInPreNumber) .current-number {
+    height: min(40vw, 21dvh);
+  }
+
+  .App:has(.fadeInPreNumber) .current-number p:not(.bingo-text) {
+    font-size: min(38vw, 20dvh);
   }
 }

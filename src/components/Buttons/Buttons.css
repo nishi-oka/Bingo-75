@@ -12,10 +12,13 @@
   transition: transform 0.1s, background-color 0.1s;
 }
 
-.reset-button button {
+.start-button + .reset-button button {
   width: clamp(90px, 19vmin, 300px);
   height: clamp(44px, 8vmin, 130px);
   font-size: clamp(18px, 4vmin, 60px);
+}
+
+.reset-button button {
   border: 0.6vmin solid #fff157;
   background: #e0bef2;
   border-radius: 10px;

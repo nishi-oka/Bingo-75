@@ -1,10 +1,14 @@
 .fadeInPreNumber {
-  width: 40vw;
+  width: min(52vw, 86dvh);
+  align-self: stretch;
+  display: flex;
+  animation: fadeIn 0.5s ease-out;
 }
 
 .number-container {
-  --size: min(4.8vw, 7vh);
-  --gap: 0.5vmin;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   background: #f8f8f8;
   border-radius: 10px;
   padding: 1.5vmin;
@@ -13,107 +17,86 @@
 .number-container h3 {
   text-align: center;
   font-size: 3.5vmin;
+  line-height: 1.2;
   color: #486a8e;
   margin: 0 0 1vmin;
 }
 
-.columns-wrapper,
-.number-column {
-  display: flex;
-  gap: var(--gap);
-}
-
-.columns-wrapper {
-  flex-direction: row-reverse;
-  min-height: calc(11 * var(--size) + 10 * var(--gap));
-}
-
-.number-column {
-  flex-direction: column;
+.number-grid {
+  flex: 1;
+  container-type: size;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  gap: 0.8vmin 1vmin;
 }
 
 .number-item {
+  /* ?????????????????????1????? */
+  --cell-width: calc((100cqw - 7vmin) / 8);
+  --cell-height: calc((100cqh - 7.2vmin) / 10);
   display: grid;
   place-items: center;
-  width: var(--size);
-  height: var(--size);
   color: white;
-  font-size: calc(var(--size) * 0.62);
+  font-size: min(calc(var(--cell-width) * 0.78), calc(var(--cell-height) * 0.84));
+  line-height: 1;
   border-radius: 40%;
+  font-family: Arial, sans-serif;
   font-weight: bold;
+  text-shadow: 0 1px 3px #0007;
+  animation: fadeIn 1s ease-out;
 }
 
 @media (max-aspect-ratio: 2/3) {
   .fadeInPreNumber {
+    flex: 1;
     width: 100%;
-  }
-
-  .number-container {
-    --size: min(7.8vw, 4.5vh);
-  }
-
-  .columns-wrapper {
-    flex-direction: column;
-    align-items: center;
-    min-height: 0;
-  }
-
-  .number-column {
-    width: calc(11 * var(--size) + 10 * var(--gap));
-    flex-direction: row;
   }
 }
 
 @keyframes fadeIn {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-.animate-pre-number {
-  animation: fadeIn 1s ease-out;
-}
-
-.column-0 .number-item {
+.number-item:nth-child(n + 1):nth-child(-n + 8) {
   background: linear-gradient(to bottom right, #edf8b8, #9a07a5);
 }
-.column-1 .number-item {
+
+.number-item:nth-child(n + 9):nth-child(-n + 16) {
   background: linear-gradient(to bottom right, #efe2cd, #d0e720);
 }
-.column-2 .number-item {
+
+.number-item:nth-child(n + 17):nth-child(-n + 24) {
   background: linear-gradient(to bottom right, #efe2cd, #39b54a);
 }
-.column-3 .number-item {
+
+.number-item:nth-child(n + 25):nth-child(-n + 32) {
   background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
 }
-.column-4 .number-item {
+
+.number-item:nth-child(n + 33):nth-child(-n + 40) {
   background: linear-gradient(to bottom right, #ff7e5f, #feb47b);
 }
-.column-5 .number-item {
+
+.number-item:nth-child(n + 41):nth-child(-n + 48) {
   background: linear-gradient(to bottom right, #a18cd1, #fbc2eb);
 }
-.column-6 .number-item {
+
+.number-item:nth-child(n + 49):nth-child(-n + 56) {
   background: linear-gradient(to bottom right, #84fab0, #8fd3f4);
 }
 
-
-@keyframes fadeInPreNumber {
-  from {
-    opacity: 0;
-    transform: translateY(10px); /* 少し下からスライド */
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0); /* 元の位置 */
-  }
+.number-item:nth-child(n + 57):nth-child(-n + 64) {
+  background: linear-gradient(to bottom right, #edf8b8, #9a07a5);
 }
 
-/* フェードイン効果を適用するクラス */
-.fadeInPreNumber {
-  animation: fadeIn 0.5s ease-out;
+.number-item:nth-child(n + 65):nth-child(-n + 72) {
+  background: linear-gradient(to bottom right, #efe2cd, #d0e720);
+}
+
+.number-item:nth-child(n + 73):nth-child(-n + 80) {
+  background: linear-gradient(to bottom right, #efe2cd, #39b54a);
 }
 
 @media screen and (max-width: 800px) {
